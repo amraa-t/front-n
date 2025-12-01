@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Ordinal numbers - Tegsh esh shalga</title>
+</head>
+<body>
+    <h1>Ordinal numbers mun eshiig shalga</h1>
+    <input type="number" id="number" placeholder="Ordinal number oruul" min="1">
+    <button onclick="checkOrdinal()">Shalga</button>
+    <p id="result"></p>
+
+    <script>
+        function checkOrdinal() {
+            let num = Number(document.getElementById("number").value);
+            
+            if (num === 0 || isNaN(num)) {
+                document.getElementById("result").innerText = "Zarilshgui ordinal number oruul!";
+                return;
+            }
+            
+            let ordinal = getOrdinal(num);
+            let type = (num % 2 === 0) ? "Tegsh toog" : "Sondgoi toog";
+            
+            document.getElementById("result").innerText = ordinal + " - " + type;
+        }
+        
+        function getOrdinal(num) {
+            let suffix = "th";
+            if (num % 10 === 1 && num % 100 !== 11) {
+                suffix = "st";
+            } else if (num % 10 === 2 && num % 100 !== 12) {
+                suffix = "nd";
+            } else if (num % 10 === 3 && num % 100 !== 13) {
+                suffix = "rd";
+            }
+            return num + suffix;
+        }
+        
+        // Anhnii ordinal number shalga page load dahin
+        window.addEventListener("load", function() {
+            document.getElementById("number").value = 1;
+            checkOrdinal();
+        });
+    </script>
+</body>
+</html>

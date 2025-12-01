@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>4 baga utga</title>
+</head>
+<body>
+    <input id="a" type="number" placeholder="1">
+    <input id="b" type="number" placeholder="2">
+    <input id="c" type="number" placeholder="3">
+    <input id="d" type="number" placeholder="4">
+    <button onclick="find()">hamgiin bagiig oloh</button>
+    <p id="result"></p>
+
+    <script>
+        function find() {
+            let a = Number(document.getElementById("a").value);
+            let b = Number(document.getElementById("b").value);
+            let c = Number(document.getElementById("c").value);
+            let d = Number(document.getElementById("d").value);
+
+            
+            let baga= a;
+            if (b < baga) baga = b;
+            if (c < baga) baga = c;
+            if (d < baga) baga = d;
+
+            document.getElementById("result").innerText = "Hamgiin baga utga: " + baga;
+        }
+    </script>
